@@ -32,13 +32,6 @@ const DANMAKU_POOL = [
   '点击树顶 C 位可轮换 12 位全明星！'
 ];
 
-const DODGE_TAUNTS = [
-  '差一点就抓到了 😝',
-  '手速不行啊兄弟 💨',
-  '再追我我就报警了 🏃',
-  '好吧最后一次不跑了！'
-];
-
 function getChaosRank(count) {
   if (count >= 100) return '赛博真神';
   if (count >= 66) return '抽象圣人';
@@ -108,16 +101,14 @@ const btnInspect = document.getElementById('btn-inspect');
 const inspectLabelEl = document.getElementById('inspect-label');
 const btnClone = document.getElementById('btn-clone');
 const cloneLabelEl = document.getElementById('clone-label');
-const btnRedpacket = document.getElementById('btn-redpacket');
-const redpacketLabel = document.getElementById('redpacket-label');
+const btnGuide = document.getElementById('btn-guide');
 const btnDanmaku = document.getElementById('btn-danmaku');
 const btnFrenzy = document.getElementById('btn-frenzy');
 
 // Modals
-const rpModal = document.getElementById('redpacket-modal');
-const btnCloseRp = document.getElementById('btn-close-rp');
-const btnRpOk = document.getElementById('btn-rp-ok');
-const rpJokeEl = document.getElementById('rp-joke');
+const guideModal = document.getElementById('guide-modal');
+const btnCloseGuide = document.getElementById('btn-close-guide');
+const btnGuideOk = document.getElementById('btn-guide-ok');
 
 const postcardModal = document.getElementById('postcard-modal');
 const btnClosePostcard = document.getElementById('btn-close-postcard');
@@ -131,8 +122,6 @@ let chaosScore = 0;
 let danmakuEnabled = false;
 let danmakuTimer = null;
 let heroPollTimer = null;
-let dodgeCount = 0;
-let rpPlaceholder = null;
 
 const HERO_POLL_MS = 4500;
 
@@ -144,7 +133,7 @@ function resetHeroPolling() {
       !hasTwisted ||
       particleScene.getMode() === 'elegant' ||
       particleScene.isInspectMode() ||
-      !rpModal.hidden ||
+      !guideModal.hidden ||
       !postcardModal.hidden
     ) {
       return;
@@ -167,7 +156,6 @@ function renderCardText() {
   plaqueToEl.textContent = cardData.to;
   plaqueMsgEl.textContent = cardData.msg;
   plaqueFromEl.textContent = cardData.from;
-  rpJokeEl.innerHTML = `其实没有什么 ¥888，只是 <strong>${cardData.from}</strong> 派女仆奶龙与大清奥特曼传话：<br />${cardData.msg}<br />（顺便明天疯狂星期四记得 V 我 50 🍗）`;
   document.title = hasTwisted
     ? `CHENSHI · 给${cardData.to}的 3D 圣诞惊喜`
     : `CHENSHI · 给${cardData.to}的 2026 圣诞星光贺卡`;
@@ -462,82 +450,22 @@ btnFrenzy.addEventListener('click', () => {
 });
 
 // =========================================================================
-// Runaway Fake ¥888 Red Packet Prank (safely reparented to document.body)
+// Quick Guide Modal ("使用教程")
 // =========================================================================
-function dodgeRedPacket() {
-  const taunt = DODGE_TAUNTS[Math.min(dodgeCount, DODGE_TAUNTS.length - 1)];
-  dodgeCount++;
-  sound.playDodgeBoing();
-
-  if (btnRedpacket.parentElement !== document.body) {
-    rpPlaceholder = document.createElement('span');
-    rpPlaceholder.className = 'prank-btn prank-placeholder';
-    rpPlaceholder.textContent = '红包逃跑中…';
-    prankRowEl.insertBefore(rpPlaceholder, btnRedpacket);
-    document.body.appendChild(btnRedpacket);
-  }
-
-  btnRedpacket.classList.add('is-escaped');
-  redpacketLabel.textContent = taunt;
-
-  const btnW = Math.min(188, window.innerWidth - 40);
-  const padX = 16;
-  const maxX = Math.max(padX + 12, window.innerWidth - btnW - padX);
-  const hudBottom = meritPill && !meritPill.hidden
-    ? meritPill.getBoundingClientRect().bottom + 14
-    : 92;
-  const dockTop = chaosDock && !chaosDock.hidden
-    ? chaosDock.getBoundingClientRect().top - 64
-    : window.innerHeight - 230;
-  const minY = Math.max(88, hudBottom);
-  const maxY = Math.max(minY + 36, dockTop);
-
-  const nextX = padX + Math.random() * (maxX - padX);
-  const nextY = minY + Math.random() * (maxY - minY);
-  btnRedpacket.style.left = `${nextX}px`;
-  btnRedpacket.style.top = `${nextY}px`;
-
-  spawnFloatingQuote(Math.min(window.innerWidth - 70, Math.max(70, nextX + 75)), nextY - 14, taunt, false);
+function openGuideModal() {
+  guideModal.hidden = false;
+  sound.playChime(783.99, 0, 0.06);
 }
 
-function resetRedPacketPosition() {
-  btnRedpacket.classList.remove('is-escaped');
-  btnRedpacket.style.left = '';
-  btnRedpacket.style.top = '';
-  redpacketLabel.textContent = '领 ¥888 红包';
-  if (rpPlaceholder && rpPlaceholder.parentElement === prankRowEl) {
-    prankRowEl.insertBefore(btnRedpacket, rpPlaceholder);
-    rpPlaceholder.remove();
-    rpPlaceholder = null;
-  }
+function closeGuideModal() {
+  guideModal.hidden = true;
 }
 
-btnRedpacket.addEventListener('click', () => {
-  if (dodgeCount < 4) {
-    dodgeRedPacket();
-    return;
-  }
-  dodgeCount = 0;
-  resetRedPacketPosition();
-  sound.playRedPacketReveal();
-  rpModal.hidden = false;
-});
-
-function closeRpModal(grantBonus = false) {
-  rpModal.hidden = true;
-  if (grantBonus) {
-    sound.playWoodenFish(true);
-    addChaosScore(66, window.innerWidth * 0.5, window.innerHeight * 0.45, '接受整蛊 抽象值 +66!', true);
-    if (danmakuEnabled) {
-      spawnDanmakuLine(`🎉 ${cardData.to} 喜提 ¥0.00 精神巨款！`);
-    }
-  }
-}
-
-btnCloseRp.addEventListener('click', () => closeRpModal(false));
-btnRpOk.addEventListener('click', () => closeRpModal(true));
-rpModal.addEventListener('click', (e) => {
-  if (e.target === rpModal) closeRpModal(false);
+btnGuide.addEventListener('click', openGuideModal);
+btnCloseGuide.addEventListener('click', closeGuideModal);
+btnGuideOk.addEventListener('click', closeGuideModal);
+guideModal.addEventListener('click', (e) => {
+  if (e.target === guideModal) closeGuideModal();
 });
 
 // =========================================================================
@@ -585,7 +513,7 @@ btnDownloadPostcard.addEventListener('click', () => {
 
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (!rpModal.hidden) closeRpModal(false);
+    if (!guideModal.hidden) closeGuideModal();
     if (!postcardModal.hidden) closePostcardModal();
   }
 });

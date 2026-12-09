@@ -134,13 +134,13 @@
         <span id="clone-label">整树克隆</span>
       </button>
 
-      <button id="btn-redpacket" class="prank-btn prank-redpacket" type="button">
+      <button id="btn-guide" class="prank-btn prank-guide" type="button" title="查看贺卡玩法说明">
         <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
-          <rect x="3" y="2" width="14" height="16" rx="2.5" fill="#FF384C" stroke="#FFE066" stroke-width="1.2"/>
-          <path d="M3 7.5C6.5 10.5 13.5 10.5 17 7.5" stroke="#FFE066" stroke-width="1.2"/>
-          <circle cx="10" cy="9.5" r="2.1" fill="#FFE066"/>
+          <circle cx="10" cy="10" r="7.5" stroke="#00F0FF" stroke-width="1.5"/>
+          <path d="M10 9.2V14" stroke="#00F0FF" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="10" cy="6.4" r="1.05" fill="#00F0FF"/>
         </svg>
-        <span id="redpacket-label">领 ¥888 红包</span>
+        <span>使用教程</span>
       </button>
 
       <button id="btn-danmaku" class="prank-btn" type="button" aria-pressed="false">
@@ -153,24 +153,27 @@
     </div>
   </section>
 
-  <!-- Runaway Fake Red Packet Reveal Modal -->
-  <div id="redpacket-modal" class="modal-backdrop" hidden>
-    <div class="modal-card redpacket-card" role="dialog" aria-modal="true" aria-labelledby="rp-heading">
-      <button id="btn-close-rp" class="close-btn" type="button" aria-label="关闭红包弹窗">✕</button>
-      <div class="rp-seal" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
-          <rect x="10" y="6" width="44" height="52" rx="8" fill="#E62238" stroke="#FFE066" stroke-width="3"/>
-          <path d="M10 24C24 34 40 34 54 24" stroke="#FFE066" stroke-width="3"/>
-          <circle cx="32" cy="30" r="8" fill="#FFE066"/>
-          <text x="32" y="34" text-anchor="middle" fill="#B51225" font-size="11" font-weight="900">¥</text>
-        </svg>
+  <!-- Quick Guide Modal -->
+  <div id="guide-modal" class="modal-backdrop" hidden>
+    <div class="modal-card guide-card" role="dialog" aria-modal="true" aria-labelledby="guide-heading">
+      <div class="modal-header">
+        <div>
+          <p class="modal-eyebrow">QUICK GUIDE · 玩法说明</p>
+          <h2 id="guide-heading" class="modal-title">3D 圣诞树使用教程</h2>
+        </div>
+        <button id="btn-close-guide" class="close-btn" type="button" aria-label="关闭使用教程">✕</button>
       </div>
-      <p class="modal-eyebrow">CHRISTMAS PRANK · 反转惊喜</p>
-      <h2 id="rp-heading" class="rp-title">手速不错！竟然真被你抓到了</h2>
-      <div class="rp-amount">¥ 0.00 <small>（大清奥特曼钦定精神巨款）</small></div>
-      <p id="rp-joke" class="rp-joke"></p>
+
+      <ol class="guide-list">
+        <li><strong>360° 自由交互</strong>：单指/鼠标拖拽旋转视角，双指/滚轮缩放；点击树上任意 3D 角色会触发弹跳、音效与专属台词。</li>
+        <li><strong>切换 4 种形态与 5 套配色</strong>：在控制台上方可自由切换 <code>唯美粒子</code> / <code>抽象全明星</code> / <code>螺旋星云</code> / <code>烟花爆散</code> 与 5 种主题色。</li>
+        <li><strong>C 位轮换与近景鉴赏</strong>：树顶 12 位角色每 4.5 秒自动轮询，也可点「换C位」或树顶手动切换；点「近景鉴赏」可拉近 360° 细看细节。</li>
+        <li><strong>整树克隆与发癫模式</strong>：点「整树克隆」可把整棵树变成同款 3D 军团；「弹幕」与「一键发癫」可随时开关。</li>
+        <li><strong>保存纪念明信片</strong>：调整好喜欢的角度后，点右上角「📸 明信片」可导出高清图片（手机微信内长按保存）。</li>
+      </ol>
+
       <div class="modal-actions center">
-        <button id="btn-rp-ok" class="btn-neon" type="button">收下这份抽象祝福 (+66 抽象值)</button>
+        <button id="btn-guide-ok" class="btn-neon" type="button">知道了，继续玩</button>
       </div>
     </div>
   </div>
