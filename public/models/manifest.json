@@ -1,0 +1,4 @@
+{
+  "note": "Drop optional true-3D .glb files (e.g. from Hunyuan3D / Tripo3D) into this folder and list character IDs in models[] below, e.g. [\"nailong\", \"ultraman\"].",
+  "models": []
+}

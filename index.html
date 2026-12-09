@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090716" />
+  <meta name="description" content="CHENSHI 送你一份 2026 圣诞星光 3D 贺卡，愿星河与冬雪温柔奔向你。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CHENSHI · 2026 专属圣诞星光贺卡" />
+  <meta property="og:description" content="愿星河与冬雪温柔奔向你，点击拆开你的 2026 专属 3D 圣诞祝福。" />
+  <meta property="og:image" content="./share-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>CHENSHI · 2026 专属圣诞星光贺卡</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+</head>
+<body class="phase-bait">
+  <!-- Hidden share thumbnail for QQ / WeChat cover pickup (zero spoilers) -->
+  <img src="./share-cover.jpg" alt="" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;" aria-hidden="true" />
+  <!-- Full-viewport WebGL 3D stage -->
+  <div id="stage" class="stage" aria-label="12 位纯 3D 抽象角色与炫酷粒子圣诞树舞台"></div>
+
+  <!-- Dramatic plot-twist flash overlay -->
+  <div id="twist-flash" class="twist-flash" aria-hidden="true"></div>
+
+  <!-- Floating danmaku layer -->
+  <div id="danmaku-layer" class="danmaku-layer" aria-hidden="true"></div>
+
+  <!-- Floating character quote / chaos popups -->
+  <div id="merit-fx-layer" class="merit-fx-layer" aria-hidden="true"></div>
+
+  <!-- Top HUD -->
+  <header class="top-hud">
+    <div class="brand-block">
+      <div class="brand-badge" aria-hidden="true">CS</div>
+      <div>
+        <h1 id="card-title" class="brand-title">CHENSHI</h1>
+        <p id="brand-subtitle" class="brand-sub">NOËL · 2026</p>
+      </div>
+    </div>
+
+    <!-- Live Active Hero & Chaos Level Counter (revealed after plot twist) -->
+    <div id="merit-pill" class="merit-pill" hidden>
+      <span class="merit-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none">
+          <path d="M2.5 14.5L4.5 6L10 9.5L15.5 6L17.5 14.5H2.5Z" fill="#FFE066" stroke="#FF9B26" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span id="active-hero-name" class="hero-pill-name">女仆猫耳奶龙</span>
+      <span class="pill-sep">·</span>
+      <span class="merit-text">抽象值 <strong id="merit-count">0</strong></span>
+      <span id="merit-rank" class="merit-rank">初入抽象</span>
+    </div>
+
+    <div class="top-actions">
+      <button id="btn-sound" class="pill-btn" type="button" title="开关音效" aria-pressed="false">
+        <span id="sound-icon">🔇</span>
+        <span class="btn-text">音效</span>
+      </button>
+      <button id="btn-postcard" class="pill-btn" type="button" title="生成炫酷明信片">
+        <span>📸</span>
+        <span class="btn-text">明信片</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- STAGE 1: Luxury Bait Card (before plot twist) -->
+  <section id="bait-panel" class="bait-panel" aria-label="圣诞贺卡开场">
+    <div class="bait-card">
+      <p class="bait-to">TO · <span id="bait-to-name">亲爱的朋友</span></p>
+      <p id="bait-msg-preview" class="bait-quote">
+        愿星河与冬雪温柔奔向你，新岁自在明朗，万事胜意。
+      </p>
+      <button id="btn-trigger-twist" class="bait-cta" type="button">
+        <span class="cta-spark">✨</span>
+        <span>拆开 2026 专属祝福</span>
+      </button>
+      <p class="bait-from">FROM · <span id="bait-from-name">你的朋友</span></p>
+    </div>
+  </section>
+
+  <!-- STAGE 2: Full Interactive 12-Hero 3D Particle & Prank Dock -->
+  <section id="chaos-dock" class="chaos-dock" hidden aria-label="炫酷粒子与 12 巨头整蛊控制台">
+    <!-- Mobile compact collapse/expand handle -->
+    <button id="btn-dock-toggle" class="dock-toggle-btn" type="button" aria-expanded="true" title="收起或展开底部控制台">
+      <span id="dock-toggle-label">收起面板 ▾</span>
+    </button>
+
+    <!-- Greeting strip -->
+    <div class="chaos-banner">
+      <div class="chaos-banner-left">
+        <span class="chaos-tag">TO <strong id="plaque-to">亲爱的朋友</strong></span>
+        <span id="plaque-msg" class="chaos-msg">女仆奶龙与大清奥特曼联合祝你圣诞暴富，精神状态持续领先！</span>
+      </div>
+      <span class="chaos-from">FROM <strong id="plaque-from">你的朋友</strong></span>
+    </div>
+
+    <!-- Row 1: 4 Formation Modes + 5 Color Theme Orbs -->
+    <div class="control-row">
+      <div class="mode-group" role="group" aria-label="切换 3D 粒子形态">
+        <button class="mode-btn" data-mode="elegant" type="button">✨ 唯美粒子</button>
+        <button class="mode-btn is-active" data-mode="meme" type="button">🤡 抽象全明星</button>
+        <button class="mode-btn" data-mode="vortex" type="button">🌀 螺旋星云</button>
+        <button class="mode-btn" data-mode="firework" type="button">🎆 烟花爆散</button>
+      </div>
+
+      <div class="theme-group" role="group" aria-label="切换配色主题">
+        <button class="theme-orb is-active" data-theme="cyber" type="button" title="赛博霓虹" style="--orb: linear-gradient(135deg,#ff2a85,#00f0ff)"></button>
+        <button class="theme-orb" data-theme="aurora" type="button" title="极光冰蓝" style="--orb: linear-gradient(135deg,#38ffb0,#4c8dff)"></button>
+        <button class="theme-orb" data-theme="gold" type="button" title="土豪鎏金" style="--orb: linear-gradient(135deg,#fff0b3,#ff8a24)"></button>
+        <button class="theme-orb" data-theme="xmas" type="button" title="圣诞经典" style="--orb: linear-gradient(135deg,#ff2f4f,#1ce878)"></button>
+        <button class="theme-orb" data-theme="dopamine" type="button" title="多巴胺流光" style="--orb: conic-gradient(#ff3b9a,#ffe600,#00f5a0,#00d2ff,#ff3b9a)"></button>
+      </div>
+    </div>
+
+    <!-- Row 2: 6 Integrated Toggleable Prank & Hero Mechanics -->
+    <div id="prank-row" class="prank-row">
+      <button id="btn-next-hero" class="prank-btn prank-merit" type="button" title="手动切换树顶 12 位 3D 抽象 C 位（默认自动轮询）">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
+          <path d="M2.5 14.5L4.5 6L10 9.5L15.5 6L17.5 14.5H2.5Z" fill="#FFE066" stroke="#FF9B26" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        <span>换C位</span>
+      </button>
+
+      <button id="btn-inspect" class="prank-btn" type="button" aria-pressed="false" title="平滑拉近相机 360° 细看当前树顶 3D 角色">
+        <span>🔍</span>
+        <span id="inspect-label">近景鉴赏</span>
+      </button>
+
+      <button id="btn-clone" class="prank-btn" type="button" aria-pressed="false" title="一键全树克隆当前树顶角色">
+        <span>👯</span>
+        <span id="clone-label">整树克隆</span>
+      </button>
+
+      <button id="btn-redpacket" class="prank-btn prank-redpacket" type="button">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
+          <rect x="3" y="2" width="14" height="16" rx="2.5" fill="#FF384C" stroke="#FFE066" stroke-width="1.2"/>
+          <path d="M3 7.5C6.5 10.5 13.5 10.5 17 7.5" stroke="#FFE066" stroke-width="1.2"/>
+          <circle cx="10" cy="9.5" r="2.1" fill="#FFE066"/>
+        </svg>
+        <span id="redpacket-label">领 ¥888 红包</span>
+      </button>
+
+      <button id="btn-danmaku" class="prank-btn" type="button" aria-pressed="false">
+        <span>💬</span><span>弹幕 关</span>
+      </button>
+
+      <button id="btn-frenzy" class="prank-btn" type="button" aria-pressed="false">
+        <span>⚡</span><span>一键发癫</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Runaway Fake Red Packet Reveal Modal -->
+  <div id="redpacket-modal" class="modal-backdrop" hidden>
+    <div class="modal-card redpacket-card" role="dialog" aria-modal="true" aria-labelledby="rp-heading">
+      <button id="btn-close-rp" class="close-btn" type="button" aria-label="关闭红包弹窗">✕</button>
+      <div class="rp-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+          <rect x="10" y="6" width="44" height="52" rx="8" fill="#E62238" stroke="#FFE066" stroke-width="3"/>
+          <path d="M10 24C24 34 40 34 54 24" stroke="#FFE066" stroke-width="3"/>
+          <circle cx="32" cy="30" r="8" fill="#FFE066"/>
+          <text x="32" y="34" text-anchor="middle" fill="#B51225" font-size="11" font-weight="900">¥</text>
+        </svg>
+      </div>
+      <p class="modal-eyebrow">CHRISTMAS PRANK · 反转惊喜</p>
+      <h2 id="rp-heading" class="rp-title">手速不错！竟然真被你抓到了</h2>
+      <div class="rp-amount">¥ 0.00 <small>（大清奥特曼钦定精神巨款）</small></div>
+      <p id="rp-joke" class="rp-joke"></p>
+      <div class="modal-actions center">
+        <button id="btn-rp-ok" class="btn-neon" type="button">收下这份抽象祝福 (+66 抽象值)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Postcard Preview Modal -->
+  <div id="postcard-modal" class="modal-backdrop" hidden>
+    <div class="modal-card postcard-modal-card" role="dialog" aria-modal="true" aria-labelledby="postcard-heading">
+      <div class="modal-header">
+        <div>
+          <p class="modal-eyebrow">3D NEON SNAPSHOT</p>
+          <h2 id="postcard-heading" class="modal-title">保存 3D 抽象全明星明信片</h2>
+        </div>
+        <button id="btn-close-postcard" class="close-btn" type="button" aria-label="关闭明信片预览">✕</button>
+      </div>
+      <div class="postcard-preview-frame">
+        <img id="postcard-preview-img" alt="3D 抽象全明星圣诞明信片预览" />
+      </div>
+      <p class="postcard-tip">手机/微信内可直接长按图片保存，或点击下方按钮下载高清 PNG。</p>
+      <div class="modal-actions">
+        <button id="btn-close-postcard-2" class="btn-ghost" type="button">返回继续玩</button>
+        <button id="btn-download-postcard" class="btn-neon" type="button">下载高清 PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
